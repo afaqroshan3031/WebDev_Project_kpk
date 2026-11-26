@@ -59,6 +59,7 @@ body {
     text-underline-offset: 3px;
     font-size: 1rem;
     font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 .nav-links a:hover,
@@ -69,6 +70,7 @@ body {
     padding: 2px 6px;
     border-radius: 3px;
     outline: 3px solid #fff;      /* keep strong focus outline */
+    transform: translateY(-2px);
 }
 
 /* ===== Hero Image ===== */
@@ -118,6 +120,7 @@ body {
     border-radius: 8px;
     background-color: #fafafa;
     align-items: center;
+    animation: fadeInUp 0.6s ease-out;
 }
 
 .featured-image {
@@ -175,6 +178,7 @@ body {
     font-size: 1rem;
     font-weight: 600;
     margin-top: 12px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
 }
 
 .btn:hover,
@@ -182,6 +186,7 @@ body {
     background-color: #e67e22;
     color: #111;                  /* dark text for contrast */
     outline: 3px solid #111;
+    transform: translateY(-2px);
 }
 
 /* ===== About Page ===== */
@@ -291,35 +296,70 @@ footer {
     outline-offset: 2px;
 }
 
-/* ===== Responsive ===== */
-@media (max-width: 768px) {
-    body {
-        font-size: 17px;
+/* ===== Animation ===== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
+/* ===== Responsive ===== */
+
+/* Mobile (under 600px) */
+@media (max-width: 599px) {
+    body {
+        font-size: 16px;
+    }
     .main-nav {
-        padding: 14px 16px;
         flex-direction: column;
         text-align: center;
+        padding: 12px;
     }
-
+    .nav-links {
+        flex-direction: column;
+        gap: 8px;
+    }
     .intro h1 {
-        font-size: 1.8rem;
+        font-size: 1.6rem;
     }
-
     .car-of-week {
         flex-direction: column;
-        text-align: left;
-        padding: 20px 16px;
-        margin: 16px 16px 32px;
+        padding: 16px;
+        margin: 12px;
     }
-
-    .featured-image {
+    .featured-image,
+    .about-image {
         max-width: 100%;
     }
-
     .about-content {
         flex-direction: column;
         align-items: center;
+    }
+}
+
+/* Tablet (600px – 1024px) */
+@media (min-width: 600px) and (max-width: 1024px) {
+    .car-of-week {
+        flex-direction: row;
+        gap: 20px;
+        padding: 20px;
+    }
+    .featured-image {
+        max-width: 280px;
+    }
+    .intro h1 {
+        font-size: 1.9rem;
+    }
+}
+
+/* Desktop (over 1024px) */
+@media (min-width: 1025px) {
+    .car-of-week {
+        max-width: 1100px;
     }
 }
