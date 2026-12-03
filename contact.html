@@ -25,23 +25,20 @@
             <h1>Contact John O'Reilly</h1>
             <p class="contact-intro">Have a question about a car, feedback, or need technical support? Fill in the form below and I'll get back to you.</p>
 
-            <form id="contactForm" class="contact-form" novalidate>
+            <form name="contactForm" class="contact-form" onsubmit="return validateForm()" method="post">
                 <div class="form-group">
                     <label for="firstName">First Name <span class="required">*</span></label>
-                    <input type="text" id="firstName" name="firstName" required minlength="2" placeholder="e.g. John">
-                    <span class="error-message" id="firstNameError"></span>
+                    <input type="text" id="firstName" name="firstName" required placeholder="e.g. John">
                 </div>
 
                 <div class="form-group">
                     <label for="lastName">Last Name <span class="required">*</span></label>
-                    <input type="text" id="lastName" name="lastName" required minlength="2" placeholder="e.g. O'Reilly">
-                    <span class="error-message" id="lastNameError"></span>
+                    <input type="text" id="lastName" name="lastName" required placeholder="e.g. O'Reilly">
                 </div>
 
                 <div class="form-group">
                     <label for="email">Email Address <span class="required">*</span></label>
                     <input type="email" id="email" name="email" required placeholder="e.g. you@example.com">
-                    <span class="error-message" id="emailError"></span>
                 </div>
 
                 <div class="form-group">
@@ -52,17 +49,14 @@
                         <option value="feedback">Feedback</option>
                         <option value="technical support">Technical Support</option>
                     </select>
-                    <span class="error-message" id="reasonError"></span>
                 </div>
 
                 <div class="form-group">
                     <label for="message">Message <span class="required">*</span></label>
-                    <textarea id="message" name="message" rows="6" required minlength="10" placeholder="Tell me how I can help..."></textarea>
-                    <span class="error-message" id="messageError"></span>
+                    <textarea id="message" name="message" rows="6" required placeholder="Tell me how I can help..."></textarea>
                 </div>
 
                 <button type="submit" class="btn">Send Message</button>
-                <p id="formSuccess" class="form-success" hidden>Thank you! Your message has been sent.</p>
             </form>
         </section>
     </main>
@@ -78,97 +72,42 @@
     </footer>
 
     <script>
-        // JavaScript validation (required by the lab for at least one field)
-        const form = document.getElementById('contactForm');
-        const firstName = document.getElementById('firstName');
-        const lastName = document.getElementById('lastName');
-        const email = document.getElementById('email');
-        const reason = document.getElementById('reason');
-        const message = document.getElementById('message');
-        const successMsg = document.getElementById('formSuccess');
+        // Simple JavaScript validation (like the W3Schools example)
+        function validateForm() {
+            let firstName = document.forms["contactForm"]["firstName"].value;
+            let lastName = document.forms["contactForm"]["lastName"].value;
+            let email = document.forms["contactForm"]["email"].value;
+            let reason = document.forms["contactForm"]["reason"].value;
+            let message = document.forms["contactForm"]["message"].value;
 
-        function showError(inputId, messageText) {
-            const errorEl = document.getElementById(inputId + 'Error');
-            errorEl.textContent = messageText;
-            document.getElementById(inputId).classList.add('invalid');
+            if (firstName == "") {
+                alert("First Name must be filled out");
+                return false;
+            }
+
+            if (lastName == "") {
+                alert("Last Name must be filled out");
+                return false;
+            }
+
+            if (email == "") {
+                alert("Email Address must be filled out");
+                return false;
+            }
+
+            if (reason == "") {
+                alert("Please select a Reason for Inquiry");
+                return false;
+            }
+
+            if (message == "") {
+                alert("Message must be filled out");
+                return false;
+            }
+
+            alert("Thank you! Your message has been sent.");
+            return true;
         }
-
-        function clearError(inputId) {
-            const errorEl = document.getElementById(inputId + 'Error');
-            errorEl.textContent = '';
-            document.getElementById(inputId).classList.remove('invalid');
-        }
-
-        function validateEmail(value) {
-            // Simple email pattern check with JavaScript
-            const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            return pattern.test(value);
-        }
-
-        form.addEventListener('submit', function (event) {
-            event.preventDefault(); // stop the form from submitting so we can validate
-
-            let isValid = true;
-
-            // Clear previous errors
-            ['firstName', 'lastName', 'email', 'reason', 'message'].forEach(clearError);
-            successMsg.hidden = true;
-
-            // First Name – JavaScript check
-            if (firstName.value.trim().length < 2) {
-                showError('firstName', 'Please enter your first name (at least 2 characters).');
-                isValid = false;
-            }
-
-            // Last Name – JavaScript check
-            if (lastName.value.trim().length < 2) {
-                showError('lastName', 'Please enter your last name (at least 2 characters).');
-                isValid = false;
-            }
-
-            // Email – HTML type="email" + extra JavaScript check
-            if (!email.value.trim()) {
-                showError('email', 'Email address is required.');
-                isValid = false;
-            } else if (!validateEmail(email.value.trim())) {
-                showError('email', 'Please enter a valid email address.');
-                isValid = false;
-            }
-
-            // Reason dropdown
-            if (!reason.value) {
-                showError('reason', 'Please select a reason for your inquiry.');
-                isValid = false;
-            }
-
-            // Message – JavaScript length check
-            if (message.value.trim().length < 10) {
-                showError('message', 'Please write a message of at least 10 characters.');
-                isValid = false;
-            }
-
-            if (isValid) {
-                successMsg.hidden = false;
-                form.reset();
-            }
-        });
-
-        // Live feedback while typing (optional but nice)
-        firstName.addEventListener('input', function () {
-            if (firstName.value.trim().length >= 2) clearError('firstName');
-        });
-        lastName.addEventListener('input', function () {
-            if (lastName.value.trim().length >= 2) clearError('lastName');
-        });
-        email.addEventListener('input', function () {
-            if (validateEmail(email.value.trim())) clearError('email');
-        });
-        reason.addEventListener('change', function () {
-            if (reason.value) clearError('reason');
-        });
-        message.addEventListener('input', function () {
-            if (message.value.trim().length >= 10) clearError('message');
-        });
     </script>
 </body>
 </html>
